@@ -14,6 +14,7 @@ namespace TieredPricing;
 
 use Propel\Runtime\Connection\ConnectionInterface;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ServicesConfigurator;
+use Thelia\Core\Template\TemplateDefinition;
 use Thelia\Install\Database;
 use Thelia\Module\BaseModule;
 
@@ -29,6 +30,22 @@ class TieredPricing extends BaseModule
             $database->insertSql(null, [__DIR__.'/Config/TheliaMain.sql']);
             self::setConfigValue('is_initialized', true);
         }
+    }
+
+    public function getHooks(): array
+    {
+        return [
+            [
+                'type'   => TemplateDefinition::FRONT_OFFICE,
+                'code'   => 'product.tiered-pricing',
+                'title'  => [
+                    'fr_FR' => 'Remises par quantit\u00e9 (TieredPricing)',
+                    'en_US' => 'Tiered pricing discounts',
+                ],
+                'block'  => false,
+                'active' => true,
+            ],
+        ];
     }
 
     /**

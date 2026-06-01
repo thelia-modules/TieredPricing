@@ -36,6 +36,12 @@
     </hooks>
     -->
 
+    <hooks>
+        <hook id="tieredpricing.product.front.hook" class="TieredPricing\Hook\ProductFrontHook">
+            <tag name="hook.event_listener" event="product.tiered-pricing" type="front" method="onProductTieredPricing" />
+        </hook>
+    </hooks>
+
     <!--
     <exports>
 

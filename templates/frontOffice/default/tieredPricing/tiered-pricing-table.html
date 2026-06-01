@@ -1,0 +1,21 @@
+{if $discounts|@count > 0}
+<div class="tiered-pricing-table mt-3">
+    <h6 class="tiered-pricing-title">{intl l="Remises par quantité" d='tieredpricing'}</h6>
+    <table class="table table-sm table-bordered tiered-pricing">
+        <thead>
+            <tr>
+                <th>{intl l="Quantité min." d='tieredpricing'}</th>
+                <th>{intl l="Remise" d='tieredpricing'}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {foreach from=$discounts item=discount}
+            <tr>
+                <td>{intl l="Dès %qty article(s)" qty=$discount.quantity d='tieredpricing'}</td>
+                <td>-{$discount.discount_percent}%</td>
+            </tr>
+            {/foreach}
+        </tbody>
+    </table>
+</div>
+{/if}
